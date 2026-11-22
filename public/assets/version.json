@@ -1,8 +1,8 @@
 {
   "name": "nova-inns-apartments-front",
-  "version": "3.15.17",
+  "version": "3.15.18",
   "environment": "development",
-  "releaseDate": "19 de noviembre de 2026 a las 11:57 p. m.",
-  "timestamp": "2026-11-20T04:57:45.245Z",
+  "releaseDate": "21 de noviembre de 2026 a las 07:50 p. m.",
+  "timestamp": "2026-11-22T00:50:27.283Z",
   "nodeVersion": "v24.18.1"
 }
