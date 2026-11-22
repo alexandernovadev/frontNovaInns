@@ -51,10 +51,6 @@
   height: 40px;
   object-fit: contain;
 }
-.collapse-btn {
-  display: none;
-}
-
 .nav {
   flex: 1;
   display: flex;
@@ -160,43 +156,24 @@
     position: static;
     translate: 0 0;
   }
-  .sidebar.collapsed {
+  /* Siempre angosto: solo iconos, con tooltip al pasar el mouse */
+  .sidebar {
     width: 72px;
   }
-  .sidebar.collapsed .label,
-  .sidebar.collapsed .logo {
+  .sidebar .label,
+  .sidebar .logo,
+  .version {
     display: none;
   }
-  .sidebar.collapsed .logo-mini {
+  .sidebar .logo-mini {
     display: block;
   }
-  .sidebar.collapsed .brand {
+  .sidebar .brand {
     padding-top: var(--sp-6);
   }
-  .sidebar.collapsed .nav-item {
+  .sidebar .nav-item {
     justify-content: center;
     padding: 0;
-  }
-  .collapse-btn {
-    position: absolute;
-    top: 96px;
-    right: -13px;
-    z-index: 10;
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    min-height: 0;
-    padding: 0;
-    color: var(--text-2);
-    background: var(--bg-2);
-    border: var(--border) solid var(--line);
-    border-radius: 50%;
-    box-shadow: 0 var(--depth) 0 var(--bg-3);
-    transition: rotate var(--t-base) var(--spring);
-  }
-  .collapse-btn.flip {
-    rotate: 180deg;
   }
   .tooltip {
     position: fixed;

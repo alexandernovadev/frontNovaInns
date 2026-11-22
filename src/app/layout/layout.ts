@@ -3,7 +3,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../core/services/auth.service';
 import { EnvironmentService } from '../core/services/environment.service';
 import { AlertNova } from '../shared/components/alert-nova';
-import { LucideAngularModule, CalendarDays, Calendar, Building2, BarChart3, Receipt, LogOut, Menu, ChevronLeft, Shield, Sparkles, Radar } from 'lucide-angular';
+import { LucideAngularModule, CalendarDays, Calendar, Building2, BarChart3, Receipt, LogOut, Menu, Shield, Sparkles, Radar } from 'lucide-angular';
 
 @Component({
   selector: 'app-layout',
@@ -15,7 +15,6 @@ import { LucideAngularModule, CalendarDays, Calendar, Building2, BarChart3, Rece
 export class LayoutComponent {
   auth = inject(AuthService);
   environmentService = inject(EnvironmentService);
-  collapsed = signal(localStorage.getItem('sidebar_collapsed') !== 'false');
   sidebarOpen = signal(false);
   tooltip = signal<{ label: string; top: number } | null>(null);
 
@@ -36,16 +35,10 @@ export class LayoutComponent {
   readonly Receipt = Receipt;
   readonly LogOut = LogOut;
   readonly Menu = Menu;
-  readonly ChevronLeft = ChevronLeft;
   readonly Shield = Shield;
 
   toggleSidebar() { this.sidebarOpen.update(v => !v); }
   closeSidebar() { this.sidebarOpen.set(false); }
-  toggleCollapsed() {
-    const v = !this.collapsed();
-    this.collapsed.set(v);
-    localStorage.setItem('sidebar_collapsed', String(v));
-  }
 
   logo() {
     return this.environmentService.isDev()

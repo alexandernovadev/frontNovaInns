@@ -6,22 +6,14 @@
   }
 
   <!-- Sidebar -->
-  <aside class="sidebar" [class.collapsed]="collapsed()" [class.open]="sidebarOpen()">
-    @if (!collapsed()) {
-      <div class="version">v{{ environmentService.version() }}</div>
-    }
-    <a routerLink="/bookings" aria-label="Nova Inns — ir a Reservas" class="brand">
-      @if (collapsed()) {
-        <img [src]="logo()" alt="Nova Inns" class="logo-mini" />
-      }
+  <!-- En escritorio siempre angosto (solo iconos); en móvil es el menú completo -->
+  <aside class="sidebar" [class.open]="sidebarOpen()">
+    <div class="version">v{{ environmentService.version() }}</div>
+    <a routerLink="/bookings" aria-label="Nova Inns — ir a Reservas" class="brand"
+      (mouseenter)="setTooltip('v' + environmentService.version(), $event)" (mouseleave)="clearTooltip()">
+      <img [src]="logo()" alt="Nova Inns" class="logo-mini" />
       <img [src]="logo()" alt="Nova Inns" class="logo" />
     </a>
-
-    <!-- Plegar (solo escritorio) -->
-    <button (click)="toggleCollapsed()" class="collapse-btn" [class.flip]="collapsed()"
-      [attr.aria-label]="collapsed() ? 'Expandir menú' : 'Contraer menú'" [attr.title]="collapsed() ? 'Expandir menú' : 'Contraer menú'">
-      <lucide-icon [img]="ChevronLeft" [size]="14" [strokeWidth]="2.4" />
-    </button>
 
     <nav class="nav">
       @for (item of navItems(); track item.route) {
@@ -34,7 +26,7 @@
       }
     </nav>
 
-    @if (collapsed() && tooltip(); as t) {
+    @if (tooltip(); as t) {
       <div class="tooltip" [style.top.px]="t.top">{{ t.label }}</div>
     }
 
