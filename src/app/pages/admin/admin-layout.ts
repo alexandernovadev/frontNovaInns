@@ -10,7 +10,7 @@ import { LucideAngularModule, Shield, Users, MessageSquare, ArrowUpDown, Info, T
   imports: [RouterOutlet, RouterLink, RouterLinkActive, LucideAngularModule],
   template: `
     <div class="page">
-      <header class="page-header">
+      <header class="page-header admin-head">
         <div class="stack" style="--gap: 2px">
           <h1 class="page-title">
             <span class="icon-tile"><lucide-icon [img]="ShieldIcon" [size]="18" [strokeWidth]="2.4" /></span>
@@ -18,21 +18,23 @@ import { LucideAngularModule, Shield, Users, MessageSquare, ArrowUpDown, Info, T
           </h1>
           <p class="page-sub">Usuarios, mensajes, datos y sistema</p>
         </div>
-      </header>
 
-      <nav class="subnav" aria-label="Secciones de admin">
-        @for (t of tabs(); track t.route) {
-          <a [routerLink]="t.route" routerLinkActive="on" class="tab">
-            <lucide-icon [img]="t.icon" [size]="16" [strokeWidth]="2.2" />
-            {{ t.label }}
-          </a>
-        }
-      </nav>
+        <nav class="subnav" aria-label="Secciones de admin">
+          @for (t of tabs(); track t.route) {
+            <a [routerLink]="t.route" routerLinkActive="on" class="tab">
+              <lucide-icon [img]="t.icon" [size]="16" [strokeWidth]="2.2" />
+              {{ t.label }}
+            </a>
+          }
+        </nav>
+      </header>
 
       <router-outlet />
     </div>
   `,
   styles: `
+    /* Header + tabs en un solo bloque sticky */
+    .admin-head { flex-direction: column; align-items: stretch; gap: var(--sp-3); }
     .subnav {
       display: flex; gap: 4px; padding: 4px; overflow-x: auto; scrollbar-width: none;
       background: var(--bg-2); border: var(--border) solid var(--line); border-radius: var(--r-full);
