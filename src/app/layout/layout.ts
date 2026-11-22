@@ -15,7 +15,7 @@ import { LucideAngularModule, CalendarDays, Calendar, Building2, BarChart3, Rece
 export class LayoutComponent {
   auth = inject(AuthService);
   environmentService = inject(EnvironmentService);
-  collapsed = signal(localStorage.getItem('sidebar_collapsed') === 'true');
+  collapsed = signal(localStorage.getItem('sidebar_collapsed') !== 'false');
   sidebarOpen = signal(false);
   tooltip = signal<{ label: string; top: number } | null>(null);
 
