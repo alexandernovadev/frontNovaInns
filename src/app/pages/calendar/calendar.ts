@@ -18,6 +18,7 @@ import { isHoliday } from '../../shared/constants/holidays.constant';
 import { prettyDate } from '../../shared/utils/pretty-date';
 import { CurrencyCopPipe } from '../../shared/pipes/currency-cop.pipe';
 import { apartmentColor, apartmentShortName } from '../../shared/utils/apartment-color';
+import { PlatformIcon } from '../../shared/components/platform-icon';
 
 interface DayInfo {
   dateStr: string;
@@ -41,7 +42,7 @@ interface PopoverData {
 @Component({
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, NgTemplateOutlet, RouterLink, LucideAngularModule, CurrencyCopPipe],
+  imports: [NgClass, NgTemplateOutlet, RouterLink, LucideAngularModule, CurrencyCopPipe, PlatformIcon],
   selector: 'app-calendar',
   templateUrl: './calendar.html',
   styleUrl: './calendar.css',

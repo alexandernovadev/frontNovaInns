@@ -134,6 +134,10 @@
 .pop-item:last-child { padding-bottom: 0; border-bottom: 0; }
 .pop-item a { font-size: var(--fs-small); font-weight: var(--fw-semibold); color: var(--text-1); text-decoration: none; }
 .pop-item a:hover { color: var(--brand); }
+/* Logo de la plataforma (Booking / Airbnb / Directo) junto al nombre */
+.pop-head { display: flex; align-items: center; gap: var(--sp-2); }
+.pop-head platform-icon { flex: none; border-radius: 4px; overflow: hidden; }
+.pop-item .pop-meta { padding-left: calc(20px + var(--sp-2)); }
 .pop-meta {
   display: flex;
   flex-wrap: wrap;

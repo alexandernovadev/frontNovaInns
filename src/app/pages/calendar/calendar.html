@@ -129,7 +129,10 @@
     <div class="pop-list">
       @for (b of p.bookings; track b._id) {
       <div class="pop-item">
-        <a [routerLink]="['/bookings', b._id]">{{ b.group.host.fullName }}</a>
+        <div class="pop-head">
+          <platform-icon [platform]="b.billing.platform" size="sm" [attr.title]="b.billing.platform" />
+          <a [routerLink]="['/bookings', b._id]">{{ b.group.host.fullName }}</a>
+        </div>
         <div class="pop-meta">
           <span class="t-brand strong">{{ b.billing.totalAmount | currencyCop }}</span>
           <span class="muted">·</span>
