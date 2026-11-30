@@ -474,15 +474,36 @@ export class AnalyticsComponent implements OnInit, OnDestroy {
 
   private buildMonthlyOptions(d: DashboardData) {
     const months = d.monthly.map((m) => m.month);
+    // Total del mes (recibido + pendiente): va bajo el mes y en el hover para no tener que sumar
+    const totals = d.monthly.map((m) => (m.received || 0) + (m.pending || 0));
+    const money = (v: number) => `$${fmtNumber(Math.round(v)) || '0'}`;
+    const compact = (v: number) =>
+      v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(1)}M` : `$${Math.round(v / 1000)}k`;
     this.monthlyOptions = {
-      tooltip: { ...this.AXIS_TOOLTIP, valueFormatter: (v: number) => `$${fmtNumber(Math.round(v)) || '0'}` },
+      tooltip: {
+        ...this.AXIS_TOOLTIP,
+        formatter: (params: any[]) => {
+          const idx = params[0]?.dataIndex ?? 0;
+          const rows = params
+            .map((p) => `${p.marker} ${p.seriesName} <strong style="float:right;margin-left:16px">${money(p.value)}</strong>`)
+            .join('<br/>');
+          return `${params[0]?.axisValueLabel ?? ''}<br/>${rows}` +
+            `<div style="border-top:1px solid #4a4a51;margin-top:6px;padding-top:6px">Total <strong style="float:right;margin-left:16px;color:#ecdc92">${money(totals[idx])}</strong></div>`;
+        },
+      },
       // Leyenda arriba: abajo chocaba con las etiquetas del eje
       legend: { data: ['Pendiente', 'Recibido'], top: 0, right: 0, textStyle: { color: '#d4d4da' } },
-      grid: { left: 60, right: 20, top: 40, bottom: months.length > 6 ? 50 : 30 },
+      grid: { left: 60, right: 20, top: 40, bottom: months.length > 6 ? 70 : 48 },
       xAxis: {
         type: 'category',
         data: months,
-        axisLabel: { color: '#b0b0b9', rotate: months.length > 6 ? 30 : 0, fontSize: 11 },
+        axisLabel: {
+          color: '#b0b0b9',
+          rotate: months.length > 6 ? 30 : 0,
+          fontSize: 11,
+          formatter: (value: string, idx: number) => `${value}\n{t|${compact(totals[idx] ?? 0)}}`,
+          rich: { t: { color: '#ecdc92', fontSize: 11, fontWeight: 600, padding: [4, 0, 0, 0] } },
+        },
         axisLine: { lineStyle: { color: '#3e3e44' } },
       },
       yAxis: {
