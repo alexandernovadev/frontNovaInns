@@ -11,10 +11,10 @@ import { Pagination } from '../../shared/components/pagination';
 import { CurrencyCopPipe } from '../../shared/pipes/currency-cop.pipe';
 import { DateEsPipe } from '../../shared/pipes/date-es.pipe';
 import { fmtNumber } from '../../shared/utils/number.util';
-import { PLATFORMS, PLATFORM_CLASS, PLATFORM_ACCENT, STATUSES, LIFECYCLE_STATUSES, LIFECYCLE_CLASS } from '../../shared/constants/booking.constants';
-import { apartmentColor, apartmentShortName } from '../../shared/utils/apartment-color';
+import { PLATFORMS, PLATFORM_CLASS, STATUSES, LIFECYCLE_STATUSES, LIFECYCLE_CLASS } from '../../shared/constants/booking.constants';
+import { apartmentShortName } from '../../shared/utils/apartment-color';
 import { AlertService } from '../../shared/components/services/alert.service';
-import { LucideAngularModule, CalendarDays, LayoutGrid, Rows3, MessageSquare, Braces, SlidersHorizontal, Plus, Pencil, Trash2, ChevronRight, Banknote } from 'lucide-angular';
+import { LucideAngularModule, CalendarDays, MessageSquare, Braces, SlidersHorizontal, Plus, Pencil, Trash2, ChevronRight, Banknote } from 'lucide-angular';
 import { AutocompleteSelect } from '../../shared/components/autocomplete-select';
 import { loadList } from '../../shared/utils/list.util';
 import { DeleteState, openDelete, confirmDelete } from '../../shared/utils/delete.util';
@@ -29,8 +29,6 @@ import { BookingJsonModal } from './booking-json/booking-json-modal';
 })
 export class BookingsComponent implements OnInit {
   readonly CalendarDays = CalendarDays;
-  readonly LayoutGrid = LayoutGrid;
-  readonly Rows3 = Rows3;
   readonly MessageSquare = MessageSquare;
   readonly Braces = Braces;
   readonly SlidersHorizontal = SlidersHorizontal;
@@ -55,16 +53,6 @@ export class BookingsComponent implements OnInit {
   summary   = signal<FinancialSummary>({ totalExpected: 0, totalReceived: 0, totalPending: 0 });
   loading   = signal(false);
   saving    = signal(false);
-
-  viewMode = signal<'cards' | 'table'>(localStorage.getItem('bookingsView') as 'cards' | 'table' || 'cards');
-
-  toggleView() {
-    this.viewMode.update(m => {
-      const next = m === 'cards' ? 'table' : 'cards';
-      localStorage.setItem('bookingsView', next);
-      return next;
-    });
-  }
 
   showFilters = signal(false);
   lifecycleFilter = signal('');
@@ -326,13 +314,6 @@ export class BookingsComponent implements OnInit {
   aptName(b: IBooking)     { return this.bookingsService.aptName(b); }
 
   paidPct(b: IBooking) { return this.bookingsService.paidPct(b); }
-
-  accent(b: IBooking) { return PLATFORM_ACCENT[b.billing.platform] ?? '#ecdc92'; }
-  aptColor(b: IBooking) {
-    const a = b.apartmentId;
-    return apartmentColor(typeof a === 'string' ? a : a?._id);
-  }
-  aptShort(b: IBooking) { return apartmentShortName(this.aptName(b)); }
 
   // Indicadores del encabezado: color del número, franja superior y brillo
   kpis = computed(() => {
