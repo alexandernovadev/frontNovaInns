@@ -182,7 +182,9 @@ export class AnalyticsComponent implements OnInit, OnDestroy {
         this.loading.set(false);
       },
     });
-    this.analytics.vacancy(fromDate, toDate, this.apartmentFilter()).subscribe({
+    // La ocupación sin mes elegido sigue siendo la del mes actual (así lo dice la tabla)
+    const vac = this.monthFilter() ? { fromDate, toDate } : {};
+    this.analytics.vacancy(vac.fromDate, vac.toDate, this.apartmentFilter()).subscribe({
       next: (v) => {
         this.vacancy.set(v);
         this.vacancyLoading.set(false);
@@ -192,8 +194,10 @@ export class AnalyticsComponent implements OnInit, OnDestroy {
   }
 
   private dateRange(): { fromDate?: string; toDate?: string } {
-    if (!this.yearFilter() || !this.monthFilter()) return {};
+    if (!this.yearFilter()) return {};
     const y = parseInt(this.yearFilter());
+    // Solo año: todo el año (antes devolvía {} y salían reservas de otros años)
+    if (!this.monthFilter()) return { fromDate: `${y}-01-01`, toDate: `${y + 1}-01-01` };
     const m = parseInt(this.monthFilter());
     const fromDate = `${y}-${String(m + 1).padStart(2, '0')}-01`;
     const next = new Date(y, m + 1, 1);
