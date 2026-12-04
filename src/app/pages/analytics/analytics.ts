@@ -484,19 +484,27 @@ export class AnalyticsComponent implements OnInit, OnDestroy {
         ...this.AXIS_TOOLTIP,
         formatter: (params: any[]) => {
           const idx = params[0]?.dataIndex ?? 0;
-          // Las series en 0 (ej. nada pendiente) no van en el cuadro
-          const rows = params
-            .filter((p) => (p.value || 0) !== 0)
-            .map((p) => `${p.marker} ${p.seriesName} <strong style="float:right;margin-left:16px">${money(p.value)}</strong>`)
-            .join('<br/>');
+          // Las series en 0 no van en el cuadro. El Total solo aporta si hay pendiente y recibido a la vez;
+          // si solo hay una, esa fila y el Total serían el mismo número.
+          const present = params.filter((p) => (p.value || 0) !== 0);
+          const totalRow = (label: string, color: string) =>
+            `<div style="border-top:1px solid #4a4a51;margin-top:6px;padding-top:6px">${label} <strong style="float:right;margin-left:16px;color:${color}">${money(totals[idx])}</strong></div>`;
           const m = d.monthly[idx];
           const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
           const stats = m
             ? `<div style="font-size:11px;color:#b0b0b9;margin:2px 0 6px">` +
               `${plural(m.count ?? 0, 'reserva', 'reservas')} · ${plural(m.nights ?? 0, 'noche ocupada', 'noches ocupadas')}</div>`
             : '<br/>';
-          return `${params[0]?.axisValueLabel ?? ''}${stats}${rows}` +
-            `<div style="border-top:1px solid #4a4a51;margin-top:6px;padding-top:6px">Total <strong style="float:right;margin-left:16px;color:#ecdc92">${money(totals[idx])}</strong></div>`;
+          const head = `${params[0]?.axisValueLabel ?? ''}${stats}`;
+          if (present.length < 2) {
+            // Todo pendiente → se dice; todo recibido (o nada) → solo Total
+            const onlyPending = present[0]?.seriesName === 'Pendiente';
+            return head + totalRow(onlyPending ? 'Total pendiente' : 'Total', onlyPending ? '#ecdc92' : '#91debc');
+          }
+          const rows = present
+            .map((p) => `${p.marker} ${p.seriesName} <strong style="float:right;margin-left:16px">${money(p.value)}</strong>`)
+            .join('<br/>');
+          return head + rows + totalRow('Total', '#ecdc92');
         },
       },
       // Leyenda arriba: abajo chocaba con las etiquetas del eje
