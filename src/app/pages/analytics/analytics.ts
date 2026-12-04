@@ -487,7 +487,13 @@ export class AnalyticsComponent implements OnInit, OnDestroy {
           const rows = params
             .map((p) => `${p.marker} ${p.seriesName} <strong style="float:right;margin-left:16px">${money(p.value)}</strong>`)
             .join('<br/>');
-          return `${params[0]?.axisValueLabel ?? ''}<br/>${rows}` +
+          const m = d.monthly[idx];
+          const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+          const stats = m
+            ? `<div style="font-size:11px;color:#b0b0b9;margin:2px 0 6px">` +
+              `${plural(m.count ?? 0, 'reserva', 'reservas')} · ${plural(m.nights ?? 0, 'noche ocupada', 'noches ocupadas')}</div>`
+            : '<br/>';
+          return `${params[0]?.axisValueLabel ?? ''}${stats}${rows}` +
             `<div style="border-top:1px solid #4a4a51;margin-top:6px;padding-top:6px">Total <strong style="float:right;margin-left:16px;color:#ecdc92">${money(totals[idx])}</strong></div>`;
         },
       },
