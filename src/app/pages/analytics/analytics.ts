@@ -484,7 +484,9 @@ export class AnalyticsComponent implements OnInit, OnDestroy {
         ...this.AXIS_TOOLTIP,
         formatter: (params: any[]) => {
           const idx = params[0]?.dataIndex ?? 0;
+          // Las series en 0 (ej. nada pendiente) no van en el cuadro
           const rows = params
+            .filter((p) => (p.value || 0) !== 0)
             .map((p) => `${p.marker} ${p.seriesName} <strong style="float:right;margin-left:16px">${money(p.value)}</strong>`)
             .join('<br/>');
           const m = d.monthly[idx];
